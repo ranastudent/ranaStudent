@@ -1,64 +1,40 @@
-<div align="center">
-  <img height="600" src="https://i.ibb.co.com/PzsL4dJH/premium-photo-1720287601920-ee8c503af775-q-80-w-1740-auto-format-fit-crop-ixlib-rb-4-0.jpg" />
-</div>
+# Hi, I'm Reduanul Islam 👋
 
-###
+**Junior backend / full-stack developer** · Dhaka, Bangladesh · B.Sc. in CSE, Sonargaon University
 
-<h1 align="left">Hey 👋 I Am Reduanul Islam</h1>
+I build APIs where money, security and correctness matter, and I prove they work with automated tests.
 
-###
+---
 
-<h3 align="left">Frontend react developer.</h3>
+## ⭐ Featured project: Banking Demo Project
 
-###
+A full-stack, multi-currency online banking platform. It is a portfolio project, not a real bank: all money is pretend.
 
-<h2 align="left">About me</h2>
+**[Live demo](https://fintech-portfolio-demo.onrender.com)** · [Backend code](https://github.com/ranastudent/banking-platform-backend-dockerized) · [Frontend code](https://github.com/ranastudent/banking-platfrom-frontened)
 
-###
+**Problems it solves**
 
-<p align="left">✨ Creating bugs since ...2023<br>📚 I'm currently learning ...MERN<br>🎯 Goals: ...Senior Full-stack developer in 2025<br>🎲 Fun fact: ...I Like to watch cricket match</p>
+- **Double spending:** row-level locks and idempotency keys keep balances exact, even when the same transfer is sent twice at once.
+- **Stolen codes and sessions:** one-time codes are tied to the exact amount and recipient, and users can sign in with phishing-resistant passkeys (WebAuthn).
+- **Hidden security holes:** attack-style tests on every money API found and closed a payout route that skipped the one-time code.
+- **Fraud and insider risk:** six staff roles, maker-checker approvals, risk holds, a full audit log and a machine-learning fraud model.
 
-###
+**Built with:** Node.js, TypeScript, Express, PostgreSQL, Prisma, Redis, React, a Python ML service and Docker, with 1,500+ automated tests.
 
-<h2 align="left">I code with</h2>
+> The demo runs on free servers that sleep when idle, so the first page can take about a minute to load.
 
-###
+---
 
-<div align="left">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" height="40" alt="javascript logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" height="40" alt="react logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" height="40" alt="nodejs logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" height="40" alt="html5 logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" height="40" alt="css3 logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original-wordmark.svg" height="40" alt="tailwindcss logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" height="40" alt="mongodb logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" height="40" alt="express logo"  />
-</div>
+## 🛠️ Skills
 
-###
+- **Backend:** TypeScript, Node.js, Express, PostgreSQL, Prisma, Redis, REST APIs
+- **Frontend:** React, Tailwind CSS
+- **Security:** JWT, role-based access, one-time codes, passkeys (WebAuthn)
+- **Testing and DevOps:** Vitest, k6, Docker, GitHub Actions, Git
+- **Also exploring:** Python, machine learning, RAG
 
-<h2 align="left">Social Link</h2>
+---
 
-###
+## 📫 Contact
 
-<div align="left">
-  <a href="https://www.linkedin.com/in/reduanul-islam-801363295/" target="_blank">
-    <img src="https://raw.githubusercontent.com/maurodesouza/profile-readme-generator/master/src/assets/icons/social/linkedin/default.svg" width="52" height="40" alt="linkedin logo"  />
-  </a>
-</div>
-
-###
-
-<div align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=ranastudent&hide_title=false&hide_rank=false&show_icons=true&include_all_commits=true&count_private=true&disable_animations=false&theme=dracula&locale=en&hide_border=false&order=1" height="150" alt="stats graph"  />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs?username=ranastudent&locale=en&hide_title=false&layout=compact&card_width=320&langs_count=5&theme=dracula&hide_border=false&order=2" height="150" alt="languages graph"  />
-</div>
-
-
+[LinkedIn](https://www.linkedin.com/in/reduanul-islam-801363295/)
