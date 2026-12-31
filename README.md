@@ -25,13 +25,37 @@ A full-stack, multi-currency online banking platform. It is a portfolio project,
 
 ---
 
+## 🤖 Featured project: AI Support Agent
+
+A customer support agent for small businesses. A business uploads its documents and adds a chat to its website with one script tag. The agent answers customers from those documents, in English or Bengali, and shows its sources.
+
+**[Live site](https://ai-support-agent-web.onrender.com)** · **[Chat in the demo shop](https://ai-support-agent-web.onrender.com/shop.html)** · [Android app (APK)](https://ai-support-agent-web.onrender.com/download/ai-support-agent.apk) · [Backend code](https://github.com/ranastudent/ai-support-agent-backend) · [Frontend code](https://github.com/ranastudent/ai-support-agent-frontend)
+
+<a href="https://ai-support-agent-web.onrender.com/#tour"><img src="https://raw.githubusercontent.com/ranastudent/ai-support-agent-frontend/main/public/guide.jpg" alt="Watch the two-minute guide to the AI Support Agent" width="640"></a>
+
+**Problems it solves**
+
+- **Made-up answers:** the code checks that every quote really stands in the documents. When there is no proof, a person takes over.
+- **Data leaks between businesses:** PostgreSQL row-level security keeps the data of each business apart, even if the application code has a mistake.
+- **Tricked AI:** 16 of 16 prompt injection attacks were stopped in tests on the live API.
+- **Slow support:** the chat answers questions, takes cash-on-delivery orders, checks order status and opens tickets for the team.
+
+**Measured:** 48 of 50 test questions answered correctly (AI-graded), with a median answer time of 3.6 seconds. [See the full report](https://github.com/ranastudent/ai-support-agent-backend/blob/main/eval/reports/README.md).
+
+**Built with:** Node.js, TypeScript, Express, PostgreSQL with pgvector, Prisma, Gemini API (RAG), React and Docker, with 500+ automated tests.
+
+> This demo also runs on a free server that sleeps when idle, so the first answer can take about a minute.
+
+---
+
 ## 🛠️ Skills
 
-- **Backend:** TypeScript, Node.js, Express, PostgreSQL, Prisma, Redis, REST APIs
-- **Frontend:** React, Tailwind CSS
+- **Backend:** TypeScript, Node.js, Express, PostgreSQL, pgvector, Prisma, Redis, REST APIs
+- **AI:** RAG, Gemini API
+- **Frontend:** React, Tailwind CSS, PWA
 - **Security:** JWT, role-based access, one-time codes, passkeys (WebAuthn)
 - **Testing and DevOps:** Vitest, k6, Docker, GitHub Actions, Git
-- **Also exploring:** Python, machine learning, RAG
+- **Also exploring:** Python, machine learning
 
 ---
 
