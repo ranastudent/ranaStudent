@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.svg" alt="Reduanul Islam, Backend and Full-Stack Developer" width="100%"></p>
+
 # Hi, I'm Reduanul Islam 👋
 
 **Junior backend / full-stack developer** · Dhaka, Bangladesh · B.Sc. in CSE, Sonargaon University
@@ -48,11 +50,33 @@ A customer support agent for small businesses. A business uploads its documents 
 
 ---
 
+## 📦 Featured project: StockSathi
+
+An inventory, POS and accounting app for small shops and pharmacies in Bangladesh. One account per shop, in Bangla or English, on a phone, a computer or as an Android app.
+
+**[Live app](https://stocksathi-web.onrender.com)** · [Backend code](https://github.com/ranastudent/inventory-backend) · [Frontend code](https://github.com/ranastudent/inventory-frontend) · [Android app (APK)](https://github.com/ranastudent/inventory-frontend/releases/latest)
+
+<a href="https://stocksathi-web.onrender.com/#guide"><img src="https://raw.githubusercontent.com/ranastudent/inventory-frontend/main/public/videos/stocksathi-guide-poster.jpg" alt="Watch the four-minute guide to StockSathi" width="640"></a>
+
+**Problems it solves**
+
+- **Lost stock and wrong counts:** every change is a stock movement, with batches and expiry (first-expiry-first-out), serial/IMEI numbers, several warehouses and stock counts with a barcode scanner.
+- **Unpaid dues (baki):** customer and supplier ledgers, credit limits, payments and SMS reminders.
+- **Slow billing:** a POS with barcode or camera scanning, Bangla voice sales, coupons, loyalty points and A4 or 80 mm invoices.
+- **No time for numbers:** AI on the free Gemini API writes a daily summary, suggests what to reorder, forecasts demand and turns a photo of a supplier's memo into a draft purchase.
+- **Staff and security:** owner, manager and staff roles (staff never see cost or profit), two-step login, Sign in with Google and alerts for unusual actions.
+
+**Built with:** Node.js, TypeScript, Express, Prisma, PostgreSQL (Neon), Next.js 16, React 19, Tailwind CSS, Gemini API, PWA and Android (TWA), with 200+ automated tests and CI that blocks a broken deploy.
+
+> This demo also runs on a free server that sleeps when idle. The app wakes it up and shows a countdown, which can take about a minute.
+
+---
+
 ## 🛠️ Skills
 
 - **Backend:** TypeScript, Node.js, Express, PostgreSQL, pgvector, Prisma, Redis, REST APIs
 - **AI:** RAG, Gemini API
-- **Frontend:** React, Tailwind CSS, PWA
+- **Frontend:** React, Next.js, Tailwind CSS, PWA, Android (TWA)
 - **Security:** JWT, role-based access, one-time codes, passkeys (WebAuthn)
 - **Testing and DevOps:** Vitest, k6, Docker, GitHub Actions, Git
 - **Also exploring:** Python, machine learning
