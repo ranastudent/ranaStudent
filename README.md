@@ -54,9 +54,9 @@ A customer support agent for small businesses. A business uploads its documents 
 
 An inventory, POS and accounting app for small shops and pharmacies in Bangladesh. One account per shop, in Bangla or English, on a phone, a computer or as an Android app.
 
-**[Live app](https://stocksathi-web.onrender.com)** · [Backend code](https://github.com/ranastudent/inventory-backend) · [Frontend code](https://github.com/ranastudent/inventory-frontend) · [Android app (APK)](https://github.com/ranastudent/inventory-frontend/releases/latest)
+**[Live site](https://stocksathi-4jy0.onrender.com)** · [Open the app](https://stocksathi-web.onrender.com) · [Backend code](https://github.com/ranastudent/inventory-backend) · [Frontend code](https://github.com/ranastudent/inventory-frontend) · [Android app (APK)](https://github.com/ranastudent/inventory-frontend/releases/latest)
 
-<a href="https://stocksathi-web.onrender.com/#guide"><img src="https://raw.githubusercontent.com/ranastudent/inventory-frontend/main/public/videos/stocksathi-guide-poster.jpg" alt="Watch the four-minute guide to StockSathi" width="640"></a>
+<a href="https://stocksathi-4jy0.onrender.com/#guide"><img src="https://raw.githubusercontent.com/ranastudent/inventory-frontend/main/public/videos/stocksathi-guide-poster.jpg" alt="Watch the four-minute guide to StockSathi" width="640"></a>
 
 **Problems it solves**
 
