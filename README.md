@@ -1,8 +1,10 @@
-<p align="center"><img src="assets/banner.svg" alt="Reduanul Islam, Backend and Full-Stack Developer" width="100%"></p>
+<p align="center"><img src="assets/banner.svg" alt="Reduanul Islam, Full-Stack Developer" width="100%"></p>
 
 # Hi, I'm Reduanul Islam 👋
 
-**Junior backend / full-stack developer** · Dhaka, Bangladesh · B.Sc. in CSE, Sonargaon University
+**Full-Stack Developer** · Dhaka, Bangladesh · B.Sc. in CSE, Sonargaon University
+
+**[See my portfolio](https://reduanul-islam.onrender.com)**
 
 I build APIs where money, security and correctness matter, and I prove they work with automated tests.
 
@@ -85,4 +87,4 @@ An inventory, POS and accounting app for small shops and pharmacies in Banglades
 
 ## 📫 Contact
 
-[LinkedIn](https://www.linkedin.com/in/reduanul-islam-801363295/)
+[Portfolio](https://reduanul-islam.onrender.com) · [LinkedIn](https://www.linkedin.com/in/reduanul-islam-801363295/)
