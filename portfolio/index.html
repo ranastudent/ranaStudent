@@ -49,12 +49,12 @@ a{color:var(--link);text-underline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .says{display:grid}.says>span{grid-area:1/1;visibility:hidden}.says>.on{visibility:visible}
 .says i{font-style:normal;white-space:nowrap}
-.says .on b{font-weight:inherit;animation:letter .45s both ease-out;animation-delay:calc(var(--n)*65ms)}
+.says b{font-weight:inherit}.says .on b{animation:letter .45s both ease-out;animation-delay:calc(var(--n)*65ms)}
 .says>.off{visibility:visible;animation:melt 2s both ease-in}
 @keyframes rise{from{opacity:0;transform:translateY(.45em);filter:blur(6px)}}
 @keyframes letter{from{opacity:0}}
 @keyframes melt{to{opacity:0;filter:blur(16px);transform:scale(1.05) translateY(-.12em)}}
-.type{font-size:clamp(20px,2.3vw,26px);font-weight:650;margin-top:18px;min-height:1.55em;color:var(--sun)}
+.type{font-size:clamp(19px,2.3vw,26px);font-weight:650;margin-top:18px;height:1.55em;white-space:pre;color:var(--sun)}
 .type .live::after{content:"";display:inline-block;width:3px;height:1.05em;margin-left:4px;vertical-align:-.16em;background:currentColor;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
 .face{position:relative;justify-self:center;width:min(100%,var(--face,calc((100svh - 250px)*.86)),640px);min-width:min(100%,240px)}
@@ -64,7 +64,9 @@ a{color:var(--link);text-underline-offset:3px}
 @keyframes drift{to{transform:scale(1.06)}}
 .where{margin-top:22px;color:#d8ebec}
 .photo{-webkit-touch-callout:none;user-select:none}
-.calm *,.calm *::after{animation-play-state:paused!important}
+.calm,.calm *{animation-play-state:paused!important}.prep .photo{animation-play-state:paused}
+.type b{font-weight:inherit;animation:letter .3s both ease-out}.type .gone{display:inline-block;animation:melt 1s both ease-in}
+.photo img{will-change:transform}
 .wait{opacity:0;transform:translateY(34px)}.wait.left{transform:translateX(-44px)}.wait.right{transform:translateX(44px)}
 main{overflow-x:clip}@media(max-width:860px){.wait.left,.wait.right{transform:translateY(34px)}}
 .shown{transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
@@ -229,15 +231,15 @@ send.addEventListener('click',run);key.addEventListener('change',run);
 // Motion: headlines take turns, the line below types itself, sections ease in on scroll.
 if(!calm){
 const say=[...$('says').children],lines=['I’m Reduanul Islam','Full-Stack Developer','Problem solver who writes tests'],typed=$('type');
-let at=0,held=false,seen=true;const nap=ms=>new Promise(r=>setTimeout(r,ms)),turn=async ms=>{for(let t=0;t<ms;t+=50){await nap(50);while(held||!seen||document.hidden)await nap(200)}};
+let at=0,seen=true;const turn=ms=>new Promise(done=>{let left=ms,was=performance.now();const tick=now=>{const d=now-was;was=now;if(seen)left-=Math.min(d,100);left<=0?done():requestAnimationFrame(tick)};requestAnimationFrame(tick)});
 for(const e of say){let n=0;e.replaceChildren(...e.textContent.split(' ').flatMap(w=>{const i=document.createElement('i');for(const c of w){const b=document.createElement('b');b.textContent=c;b.style.setProperty('--n',n++);i.append(b)}n++;return[i,' ']}));e.dataset.ms=n*65+450}
-let busy=true;
 // A headline is written letter by letter, stays to be read, then melts away as a whole.
-(async()=>{for(;;){const e=say[at];busy=true;e.className='on';await turn(+e.dataset.ms);busy=false;await turn(4200);e.className='off';await turn(2000);e.className='';await turn(250);at=(at+1)%say.length}})();
-typed.textContent='';(async()=>{typed.className='live';for(let n=0;;n=(n+1)%lines.length){const l=lines[n];while(busy)await turn(100);for(let i=1;i<=l.length;i++){typed.textContent=l.slice(0,i);await turn(75)}await turn(2200);for(let i=l.length;i>=0;i--){typed.textContent=l.slice(0,i);await turn(35)}await turn(300)}})();
+(async()=>{for(;;){const e=say[at];e.className='on';await turn(+e.dataset.ms);await turn(4200);e.className='off';await turn(2000);e.className='';await turn(250);at=(at+1)%say.length}})();
+// The line below it: a steady typewriter with a caret, then a soft fade.
+typed.textContent='';(async()=>{for(let n=0;;n=(n+1)%lines.length){typed.className='live';for(const c of lines[n]){const b=document.createElement('b');b.textContent=c;typed.append(b);await turn(70)}await turn(3600);typed.className='gone';await turn(1000);typed.replaceChildren();await turn(200)}})();
 new IntersectionObserver(es=>seen=es.at(-1).isIntersecting).observe($('top'));
-// The photo and headline stand still while a mouse or finger is on them.
-let finger=false;for(const e of document.querySelectorAll('.photo,.says,.type')){const hold=v=>{held=v;$('top').classList.toggle('calm',v)};
+// The photo stands still while a mouse or finger is on it.
+{let finger=false;const e=document.querySelector('.photo'),hold=v=>e.classList.toggle('calm',v);
 e.addEventListener('pointerenter',v=>{finger=v.pointerType==='touch';hold(true)});for(const k of['pointerleave','pointercancel'])e.addEventListener(k,()=>hold(false));e.addEventListener('contextmenu',v=>{if(finger)v.preventDefault()})}
 // Numbers count up once, when they come into view.
 const count=new IntersectionObserver(es=>{for(const{target:b,isIntersecting:v}of es)if(v){count.unobserve(b);const end=b.textContent,to=+b.dataset.to,t0=performance.now(),tick=t=>{const k=Math.min(1,(t-t0)/1400);if(k<1){b.textContent=Math.round(to*(1-(1-k)**3)).toLocaleString('en-US');requestAnimationFrame(tick)}else b.textContent=end};requestAnimationFrame(tick)}},{threshold:.6});
@@ -257,7 +259,7 @@ if(innerWidth>860)return f.style.setProperty('--face',Math.max(240,(innerHeight-
 f.style.setProperty('--face','0px');const go=document.querySelector('.hero .go').getBoundingClientRect().bottom+scrollY,img=f.offsetHeight;
 f.style.setProperty('--face',Math.min(380,Math.max(84,(innerHeight-52-14-go+img)*.86))+'px')};
 let wide=0;const again=()=>{const k=innerWidth+(innerWidth>860?innerHeight/1e5:0);if(k!==wide){wide=k;fit()}};
-again();addEventListener('resize',again);document.fonts.ready.then(fit);
+again();addEventListener('resize',again);document.documentElement.classList.add('prep');Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1200))]).then(()=>{fit();document.documentElement.classList.remove('prep')});
 // Scroll progress, and the menu marks the section on screen.
 const links=[...document.querySelectorAll('.bar a[href^="#"]:not(.me0)')],mark=()=>{const y=scrollY,end=document.documentElement.scrollHeight-innerHeight;$('far').style.transform=`scaleX(${end>0?y/end:0})`;
 let on=null;for(const l of links)if($(l.hash.slice(1)).getBoundingClientRect().top<innerHeight*.4)on=l;if(end-y<4)on=links.at(-1);for(const l of links)l===on?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current')};
