@@ -216,7 +216,7 @@ $('theme').addEventListener('click',()=>{root.dataset.theme=isDark()?'light':'da
 dark.addEventListener('change',paint);paint();
 // Contact form through EmailJS. These three values are public by design.
 // If "on" is false, the form opens the visitor's own email app instead.
-const mail={service:'service_8hhdzbq',template:'template_lk4kog3',key:'WuKq00VDp11pXrcPH',on:true},to='reduanulislam92665@gmail.com',ready=mail.on;
+const mail={service:'service_8hhdzbq',template:'template_lk4kog3',key:'WuKq00VDp11pXrcPH',on:false},to='reduanulislam92665@gmail.com',ready=mail.on;
 if(!ready){$('post').textContent='Continue in your email app'}
 $('form').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,say=(t,bad)=>{$('said').textContent=t;$('said').className=bad?'wrong':''};
 if($('website').value)return;
