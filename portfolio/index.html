@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reduanul Islam</title>
+<meta name="claude:search" content="Personal portfolio website of a junior full-stack and backend developer. Visitors try a small duplicate-payment simulation, browse four live projects with screenshots and source code, and find skills, education, a resume and contact links. Deep teal and white with marigold buttons.">
+<meta name="description" content="Junior full-stack and backend developer in Dhaka. Four live projects in banking, AI support, retail and education, built with TypeScript, Node.js, PostgreSQL and React.">
+<meta property="og:title" content="Reduanul Islam, full-stack and backend developer">
+<meta property="og:description" content="Four live projects in banking, AI support, retail and education, with over 2,600 automated tests.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5d63'/%3E%3Cpath d='M10 24V8h7a5 5 0 0 1 0 10h-7m7 0 6 6' fill='none' stroke='%23ffbf3c' stroke-width='3.4'/%3E%3C/svg%3E">
+<link rel="preload" href="grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Grotesk;src:url(grotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1719);--ink:light-dark(#14201f,#e8f0ef);--soft:light-dark(#4b5c5b,#a5b8b6);--teal:#0b5d63;--link:light-dark(#0b5d63,#7fd3d3);--line:light-dark(#d5dfde,#26393b);--tint:light-dark(#e6f1f0,#11272a);--sun:#ffbf3c;--bad:light-dark(#a62b17,#ff9d8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Grotesk,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(44px,6vw,88px) max(5vw,18px)}
+.in{max-width:1180px;margin:auto}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,54px);font-weight:750}
+h2{font-size:clamp(30px,3.6vw,42px);font-weight:700}
+h3{font-size:clamp(25px,2.6vw,32px);font-weight:700}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:10px;z-index:2}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:8px 20px;border-radius:8px;border:2px solid var(--teal);background:var(--teal);color:#fff;font:650 16px/1.2 Grotesk,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.top{background:var(--teal);color:#fff;padding-top:0}
+.top a:not(.btn){color:#fff}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;padding-block:16px;margin-bottom:clamp(28px,5vw,64px)}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}nav a:hover{text-decoration:underline}
+nav a:first-child{font-weight:700;margin-right:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero .lead{font-size:19px;margin:20px 0 28px;max-width:34em}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+.sun{background:var(--sun);border-color:var(--sun);color:#1b1500}
+.ghost{background:none;border-color:#ffffff8c;color:#fff}
+.where{margin-top:24px;color:#d3e8e7}
+.lab{background:var(--bg);color:var(--ink);border-radius:14px;padding:clamp(18px,2.4vw,28px);box-shadow:0 18px 0 -6px #084a4f}
+.lab h2{font-size:22px;letter-spacing:-.01em}
+.lab>p{color:var(--soft);font-size:15px;margin-top:6px}
+.bal{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:4px 16px;margin:18px 0 12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.bal b{font-size:38px;line-height:1}
+.bal span{font-size:15px}
+.log{list-style:none;padding:0;min-height:168px}
+.log li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:8px 0;font-size:15px;line-height:1.35}
+.log b{white-space:nowrap}.log span{color:var(--soft);grid-column:1/-1}
+.wrong,.log .wrong{color:var(--bad)}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:12px}
+.ctl label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;font-size:16px}
+.ctl input{width:22px;height:22px;accent-color:var(--teal);margin:0}
+.intro{max-width:42em;color:var(--soft);margin-top:14px}
+.job{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-top:clamp(44px,6vw,80px)}
+.job:nth-of-type(even) figure{order:2}
+figure a{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--tint)}
+figure img{display:block;width:100%;height:auto}
+.job .what{margin-top:10px;color:var(--soft)}
+.job ul{padding-left:1.1em;margin:16px 0}.job li{margin-bottom:9px}.job li::marker{color:var(--link)}
+.tech{font-size:15px;color:var(--soft)}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin-top:18px}
+.links a:not(.btn){display:inline-flex;align-items:center;min-height:44px}
+.note{font-size:15px;color:var(--soft);margin-top:10px}
+.tint{background:var(--tint)}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(36px,6vw,88px)}
+dl{margin-top:26px}
+dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 20px;padding:13px 0;border-top:1px solid var(--line)}
+dt{font-weight:700}
+.edu{margin-top:26px;padding-top:13px;border-top:1px solid var(--line)}
+.edu+h2{margin-top:44px}
+.edu p+p{margin-top:12px}
+footer{background:var(--teal);color:#fff}
+footer a:not(.btn){color:#fff}
+footer .mail{display:inline-block;font-size:clamp(18px,3vw,30px);font-weight:650;margin:18px 0 26px;overflow-wrap:anywhere}
+footer .go{margin-bottom:0}
+@media(max-width:860px){.hero,.job,.two{grid-template-columns:minmax(0,1fr)}.job:nth-of-type(even) figure{order:0}}
+@media(max-width:520px){nav{gap:0 18px}nav a:first-child{width:100%}dl div{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<a class="skip" href="#projects">Skip to projects</a>
+<header class="band top"><div class="in">
+<nav aria-label="Main"><a href="#top">Reduanul Islam</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<div class="hero" id="top"><div>
+<h1>I build web apps that stay correct when things go wrong</h1>
+<p class="lead">I’m Reduanul Islam, a junior full-stack and backend developer. I have built four live apps, in banking, AI support, retail and education, with over 2,600 automated tests between them.</p>
+<div class="go"><a class="btn sun" href="#projects">See the projects</a><a class="btn ghost" href="Reduanul_Islam_Resume.pdf">Resume (PDF)</a></div>
+<p class="where">Dhaka, Bangladesh (UTC+6). Open to remote work or relocation.</p>
+</div>
+<section class="lab" aria-labelledby="labh">
+<h2 id="labh">What if a payment is sent twice?</h2>
+<p>A simulation of how my banking project handles it. The same ৳500 transfer arrives three times.</p>
+<div class="bal"><span>Balance, started at ৳2,000</span><b id="bal">৳1,500</b></div>
+<ul class="log" id="log" aria-live="polite">
+<li>First request<b>−৳500</b><span>200: transfer completed</span></li>
+<li>Same request, at the same moment<b>৳0</b><span>409: this key is already being processed</span></li>
+<li>Retry after a lost connection<b>৳0</b><span>200: the first answer is sent again</span></li></ul>
+<div class="ctl"><button class="btn" id="send" type="button">Send it again</button><label for="key"><input type="checkbox" id="key" checked>Use an idempotency key</label></div>
+</section></div></div></header>
+<main>
+<section class="band" id="projects"><div class="in">
+<h2>Four projects you can open and use</h2>
+<p class="intro">They are portfolio projects with sample data. The demos run on free servers that sleep when idle, so a first page can take about a minute.</p>
+
+<article class="job" data-wake="https://banking-platform-backend-dockerized.onrender.com/health"><figure><a href="https://fintech-portfolio-demo.onrender.com"><img src="bank.webp" width="1280" height="640" alt="Fraud alerts page of the banking demo: a transfer held for review with a risk score of 90 out of 100"></a></figure><div>
+<h3>Banking Platform</h3><p class="what">Multi-currency online banking, with a separate workspace for each of six user roles.</p>
+<ul><li>Row locks and idempotency keys keep balances right when transfers run in parallel or are retried.</li><li>Attack-style API tests found a payout route that skipped the one-time code. I closed it.</li><li>Sensitive changes need a second person, and an audit log records them.</li><li>1,570+ backend tests run in CI.</li></ul>
+<p class="tech">Node.js, TypeScript, Express, PostgreSQL, Redis, React, Docker</p>
+<div class="links"><a class="btn" href="https://fintech-portfolio-demo.onrender.com">Open the demo</a><a href="https://github.com/ranastudent/banking-platform-backend-dockerized">Backend code</a><a href="https://github.com/ranastudent/banking-platfrom-frontened">Frontend code</a></div>
+<p class="note">Press “Try the demo” and pick a role. No sign-up needed.</p></div></article>
+
+<article class="job" data-wake="https://ai-support-agent-api-21ay.onrender.com/health"><figure><a href="https://ai-support-agent-web.onrender.com/shop.html"><img src="ai.webp" loading="lazy" width="1280" height="800" alt="Chat in a demo tea shop: the agent answers a delivery question and highlights the sentence in the shop's file that proves it"></a></figure><div>
+<h3>AI Support Agent</h3><p class="what">Customer support chat that answers from a business’s own documents, in English or Bengali.</p>
+<ul><li>Code checks that each quote really is in the documents. With no proof, a person takes over.</li><li>48 of 50 test questions answered correctly (graded by an AI, <a href="https://github.com/ranastudent/ai-support-agent-backend/blob/main/eval/reports/README.md">full report</a>).</li><li>All 16 prompt injection attacks tried on the live API were stopped.</li><li>PostgreSQL row-level security keeps each business’s data apart.</li></ul>
+<p class="tech">Node.js, TypeScript, PostgreSQL with pgvector, Redis, Gemini API, React, Docker</p>
+<div class="links"><a class="btn" href="https://ai-support-agent-web.onrender.com/shop.html">Chat in the demo shop</a><a href="https://github.com/ranastudent/ai-support-agent-backend">Backend code</a><a href="https://github.com/ranastudent/ai-support-agent-frontend">Frontend code</a></div>
+<p class="note">In the EEA, UK or Switzerland, Google’s free AI plan doesn’t allow the live chat. The <a href="https://ai-support-agent-web.onrender.com">home page</a> shows saved answers instead.</p></div></article>
+
+<article class="job"><figure><a href="https://stocksathi-4jy0.onrender.com"><img src="stock.webp" loading="lazy" width="1280" height="806" alt="StockSathi dashboard with today's sales, profit, customer dues, a seven-day sales chart and low-stock items"></a></figure><div>
+<h3>StockSathi</h3><p class="what">Inventory, point-of-sale and accounting for small shops and pharmacies, in Bangla and English.</p>
+<ul><li>A multi-tenant REST API with about 250 endpoints for stock, sales, customer dues and reports.</li><li>Two checkouts can’t sell the same last item, and a concurrency test proves it.</li><li>Installs on a phone as a web app or an Android app.</li></ul>
+<p class="tech">Node.js, TypeScript, Express, PostgreSQL, Next.js, React, Tailwind CSS</p>
+<div class="links"><a class="btn" href="https://stocksathi-4jy0.onrender.com">Open the demo</a><a href="https://github.com/ranastudent/inventory-backend">Backend code</a><a href="https://github.com/ranastudent/inventory-frontend">Frontend code</a></div></div></article>
+
+<article class="job"><figure><a href="https://school-erp-home.onrender.com"><img src="school.webp" loading="lazy" width="1280" height="800" alt="Guardian dashboard of the school system: the assistant lists one child's unpaid invoice of 900 taka"></a></figure><div>
+<h3>School ERP</h3><p class="what">School management for six roles, from guardians and teachers to the headmaster.</p>
+<ul><li>Online fee payment through SSLCommerz (sandbox). The server verifies each payment and records it once.</li><li>Unpaid fees lock admit cards and results. They unlock as soon as the dues reach zero.</li><li>A change is released only after every check passes.</li></ul>
+<p class="tech">Node.js, TypeScript, Express, PostgreSQL, Next.js, React, Playwright</p>
+<div class="links"><a class="btn" href="https://school-erp-home.onrender.com">Open the demo</a><a href="https://github.com/ranastudent/school-erp-backend">Backend code</a><a href="https://github.com/ranastudent/school-erp-frontend">Frontend code</a></div></div></article>
+</div></section>
+
+<section class="band tint" id="skills"><div class="in two"><div>
+<h2>What I work with</h2><dl>
+<div><dt>Backend</dt><dd>TypeScript, Node.js, Express, REST APIs, PostgreSQL, Prisma, Redis, BullMQ</dd></div>
+<div><dt>Frontend</dt><dd>React, Next.js, Tailwind CSS, progressive web apps, Android packaging</dd></div>
+<div><dt>Security</dt><dd>JWT, role-based access, one-time codes, passkeys (WebAuthn), row-level security</dd></div>
+<div><dt>Testing, DevOps</dt><dd>Vitest, Supertest, Playwright, k6, Docker, GitHub Actions, Git</dd></div>
+<div><dt>AI</dt><dd>Gemini API, retrieval-augmented generation (RAG), pgvector; Python and machine learning basics</dd></div></dl></div>
+<div><h2>Education</h2><div class="edu"><p><b>B.Sc. in Computer Science and Engineering</b><br>Sonargaon University, Dhaka</p><p>2027, CGPA 3.75/4.00</p></div>
+<h2>How I work</h2><div class="edu"><p>When I fix a bug, I find its cause and add a test so it doesn’t return.</p><p>I take a project from design to deployment, and write the setup guide and API docs too.</p><p>I speak Bengali and English.</p></div></div></div></section>
+</main>
+<footer class="band" id="contact"><div class="in">
+<h2>Hiring a junior developer? Write to me.</h2>
+<a class="mail" href="mailto:reduanulislam92665@gmail.com">reduanulislam92665@gmail.com</a>
+<div class="go"><a class="btn sun" href="Reduanul_Islam_Resume.pdf">Resume (PDF)</a><a class="btn ghost" href="https://www.linkedin.com/in/reduanul-islam-801363295/">LinkedIn</a><a class="btn ghost" href="https://github.com/ranastudent">GitHub</a></div>
+</div></footer>
+<script>{
+const $=i=>document.getElementById(i),key=$('key'),send=$('send'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const steps=[['First request',1,'200: transfer completed','200: transfer completed'],['Same request, at the same moment',0,'409: this key is already being processed','200: transfer completed a second time'],['Retry after a lost connection',0,'200: the first answer is sent again','200: transfer completed a third time']];
+let timer;
+const run=()=>{clearTimeout(timer);let bal=2000,i=0;const safe=key.checked;$('log').replaceChildren();$('bal').textContent='৳2,000';$('bal').className='';
+const next=()=>{const [name,first,ok,bad]=steps[i],pay=safe?first:1,li=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span');
+if(pay)bal-=500;b.textContent=pay?'−৳500':'৳0';s.textContent=safe?ok:bad;if(pay&&!first)b.className=s.className='wrong';li.append(name,b,s);$('log').append(li);
+$('bal').textContent='৳'+bal.toLocaleString('en-US');if(bal<1500)$('bal').className='wrong';
+if(++i<3)calm?next():timer=setTimeout(next,i===1?250:900)};
+calm?next():timer=setTimeout(next,350)};
+send.addEventListener('click',run);key.addEventListener('change',run);
+// Wake a sleeping demo server when its project comes into view, so it is ready sooner.
+if('IntersectionObserver'in self){const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){io.unobserve(e.target);fetch(e.target.dataset.wake,{mode:'no-cors'}).catch(()=>{})}},{threshold:.2});document.querySelectorAll('[data-wake]').forEach(e=>io.observe(e))}
+}</script>
+</body></html>
