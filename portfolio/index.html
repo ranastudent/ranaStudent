@@ -62,7 +62,7 @@ a{color:var(--link);text-underline-offset:3px}
 @keyframes come{from{opacity:0;transform:translateY(36px) scale(.94)}}
 @keyframes drift{to{transform:scale(1.06)}}
 .where{margin-top:22px;color:#d8ebec}
-#still{position:absolute;left:8px;bottom:8px;min-height:44px;min-width:44px;padding:0 12px;border:0;border-radius:10px;background:#04121ba6;color:#fff;font:600 14px Grotesk,system-ui,sans-serif;cursor:pointer}#still[hidden]{display:none}
+.photo{-webkit-touch-callout:none;user-select:none}
 .calm *,.calm *::after{animation-play-state:paused!important}
 .wait{opacity:0;transform:translateY(34px)}.wait.left{transform:translateX(-44px)}.wait.right{transform:translateX(44px)}
 main{overflow-x:clip}@media(max-width:860px){.wait.left,.wait.right{transform:translateY(34px)}}
@@ -143,7 +143,7 @@ video{display:block;width:100%;aspect-ratio:16/9;max-height:76vh;border-radius:8
 <div class="go"><a class="btn sun" href="#projects">See the projects</a><a class="btn ghost" href="Reduanul_Islam_Resume.pdf">Resume (PDF)</a></div>
 <p class="where">Dhaka, Bangladesh (UTC+6). Open to remote work or relocation.</p>
 </div>
-<div class="face"><div class="photo"><img src="reduanul.webp" width="740" height="860" alt="Portrait of Reduanul Islam"></div><button id="still" type="button" aria-label="Pause animation" hidden>Pause</button></div></div></div></section>
+<div class="face"><div class="photo"><img src="reduanul.webp" width="740" height="860" alt="Portrait of Reduanul Islam" draggable="false"></div></div></div></div></section>
 <section class="band tint" id="about"><div class="in">
 <ul class="facts"><li><b data-to="4">4</b>live apps you can open</li><li><b data-to="2600">2,600+</b>automated tests across them</li><li><b data-to="250">~250</b>API endpoints in StockSathi alone</li><li><b data-to="16">16</b>of 16 prompt injection attacks stopped</li></ul>
 <div class="two"><h2>About me</h2><div class="bio"><p>I’m a developer from Dhaka. I like building the parts where money, security and correctness matter, and I prove they work with automated tests.</p>
@@ -233,7 +233,9 @@ for(const e of say){const w=e.textContent.split(' ');e.replaceChildren(...w.flat
 (async()=>{for(;;){await turn(5200);const old=say[at];old.className='off';old.querySelectorAll('i').forEach(i=>i.style.animationDelay='0s');await turn(600);old.className='';old.querySelectorAll('i').forEach((i,n)=>i.style.animationDelay=n*.09+'s');at=(at+1)%say.length;say[at].className='on'}})();
 (async()=>{typed.className='live';for(let n=0;;n=(n+1)%lines.length){const l=lines[n];for(let i=1;i<=l.length;i++){typed.textContent=l.slice(0,i);await turn(75)}await turn(2200);for(let i=l.length;i>=0;i--){typed.textContent=l.slice(0,i);await turn(35)}await turn(300)}})();
 new IntersectionObserver(es=>seen=es.at(-1).isIntersecting).observe($('top'));
-$('still').hidden=false;$('still').addEventListener('click',()=>{held=!held;$('top').classList.toggle('calm',held);$('still').textContent=held?'Play':'Pause';$('still').setAttribute('aria-label',$('still').textContent+' animation')});
+// The photo and headline stand still while a mouse or finger is on them.
+let finger=false;for(const e of document.querySelectorAll('.photo,.says,.type')){const hold=v=>{held=v;$('top').classList.toggle('calm',v)};
+e.addEventListener('pointerenter',v=>{finger=v.pointerType==='touch';hold(true)});for(const k of['pointerleave','pointercancel'])e.addEventListener(k,()=>hold(false));e.addEventListener('contextmenu',v=>{if(finger)v.preventDefault()})}
 // Numbers count up once, when they come into view.
 const count=new IntersectionObserver(es=>{for(const{target:b,isIntersecting:v}of es)if(v){count.unobserve(b);const end=b.textContent,to=+b.dataset.to,t0=performance.now(),tick=t=>{const k=Math.min(1,(t-t0)/1400);if(k<1){b.textContent=Math.round(to*(1-(1-k)**3)).toLocaleString('en-US');requestAnimationFrame(tick)}else b.textContent=end};requestAnimationFrame(tick)}},{threshold:.6});
 document.querySelectorAll('.facts b').forEach(b=>count.observe(b));
