@@ -87,4 +87,4 @@ An inventory, POS and accounting app for small shops and pharmacies in Banglades
 
 ## 📫 Contact
 
-[Portfolio](https://reduanul-islam.onrender.com) · [LinkedIn](https://www.linkedin.com/in/reduanul-islam-801363295/)
+[Portfolio](https://reduanul-islam.onrender.com)
