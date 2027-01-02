@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Reduanul Islam, Full-Stack Developer</title>
-<meta name="claude:search" content="Personal portfolio website of a full-stack developer. Visitors try a small duplicate-payment simulation, browse four live projects with screenshots and source code, and find skills, education, a resume and a contact form. Teal and coral gradients, glass header and footer, light and dark themes.">
 <meta name="description" content="Full-Stack Developer in Dhaka. Four live projects in banking, AI support, retail and education, built with TypeScript, Node.js, PostgreSQL and React.">
 <meta property="og:title" content="Reduanul Islam, Full-Stack Developer">
 <meta property="og:description" content="Four live projects in banking, AI support, retail and education, with over 2,600 automated tests.">
@@ -49,10 +48,12 @@ a{color:var(--link);text-underline-offset:3px}
 .ghost{background:none;border-color:#ffffff8c;color:#fff}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .says{display:grid}.says>span{grid-area:1/1;visibility:hidden}.says>.on{visibility:visible}
-.says i{display:inline-block;font-style:normal;animation:rise .8s both cubic-bezier(.2,.7,.2,1)}
-.says .off i{animation:sink .6s both}.says>.off{visibility:visible}
+.says i{font-style:normal;white-space:nowrap}
+.says .on b{font-weight:inherit;animation:letter .45s both ease-out;animation-delay:calc(var(--n)*65ms)}
+.says>.off{visibility:visible;animation:melt 2s both ease-in}
 @keyframes rise{from{opacity:0;transform:translateY(.45em);filter:blur(6px)}}
-@keyframes sink{to{opacity:0;transform:translateY(-.3em)}}
+@keyframes letter{from{opacity:0}}
+@keyframes melt{to{opacity:0;filter:blur(16px);transform:scale(1.05) translateY(-.12em)}}
 .type{font-size:clamp(20px,2.3vw,26px);font-weight:650;margin-top:18px;min-height:1.55em;color:var(--sun)}
 .type .live::after{content:"";display:inline-block;width:3px;height:1.05em;margin-left:4px;vertical-align:-.16em;background:currentColor;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -229,9 +230,11 @@ send.addEventListener('click',run);key.addEventListener('change',run);
 if(!calm){
 const say=[...$('says').children],lines=['I’m Reduanul Islam','Full-Stack Developer','Problem solver who writes tests'],typed=$('type');
 let at=0,held=false,seen=true;const nap=ms=>new Promise(r=>setTimeout(r,ms)),turn=async ms=>{for(let t=0;t<ms;t+=50){await nap(50);while(held||!seen||document.hidden)await nap(200)}};
-for(const e of say){const w=e.textContent.split(' ');e.replaceChildren(...w.flatMap((x,i)=>{const n=document.createElement('i');n.textContent=x;n.style.animationDelay=i*.09+'s';return[n,' ']}))}
-(async()=>{for(;;){await turn(5200);const old=say[at];old.className='off';old.querySelectorAll('i').forEach(i=>i.style.animationDelay='0s');await turn(600);old.className='';old.querySelectorAll('i').forEach((i,n)=>i.style.animationDelay=n*.09+'s');at=(at+1)%say.length;say[at].className='on'}})();
-(async()=>{typed.className='live';for(let n=0;;n=(n+1)%lines.length){const l=lines[n];for(let i=1;i<=l.length;i++){typed.textContent=l.slice(0,i);await turn(75)}await turn(2200);for(let i=l.length;i>=0;i--){typed.textContent=l.slice(0,i);await turn(35)}await turn(300)}})();
+for(const e of say){let n=0;e.replaceChildren(...e.textContent.split(' ').flatMap(w=>{const i=document.createElement('i');for(const c of w){const b=document.createElement('b');b.textContent=c;b.style.setProperty('--n',n++);i.append(b)}n++;return[i,' ']}));e.dataset.ms=n*65+450}
+let busy=true;
+// A headline is written letter by letter, stays to be read, then melts away as a whole.
+(async()=>{for(;;){const e=say[at];busy=true;e.className='on';await turn(+e.dataset.ms);busy=false;await turn(4200);e.className='off';await turn(2000);e.className='';await turn(250);at=(at+1)%say.length}})();
+typed.textContent='';(async()=>{typed.className='live';for(let n=0;;n=(n+1)%lines.length){const l=lines[n];while(busy)await turn(100);for(let i=1;i<=l.length;i++){typed.textContent=l.slice(0,i);await turn(75)}await turn(2200);for(let i=l.length;i>=0;i--){typed.textContent=l.slice(0,i);await turn(35)}await turn(300)}})();
 new IntersectionObserver(es=>seen=es.at(-1).isIntersecting).observe($('top'));
 // The photo and headline stand still while a mouse or finger is on them.
 let finger=false;for(const e of document.querySelectorAll('.photo,.says,.type')){const hold=v=>{held=v;$('top').classList.toggle('calm',v)};
